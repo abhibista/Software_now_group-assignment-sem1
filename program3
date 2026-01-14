@@ -1,0 +1,50 @@
+import turtle
+
+def draw_recursive_polygon(sides_number, length, depth):
+    angle = 360 / sides_number
+    for _ in range(sides_number):
+        indent_edge(length, depth)
+        turtle.left(angle)
+
+def indent_edge(length, depth):
+    if depth == 0:
+        turtle.forward(length)
+        return 
+    segment = length / 3
+    indent_edge(segment, depth - 1)
+    turtle.left(60)
+    indent_edge(segment, depth - 1)
+    turtle.right(120)
+    indent_edge(segment, depth - 1)
+    turtle.left(60)
+    indent_edge(segment, depth - 1)
+    
+def main():
+    sides_number = int(input("Enter the sides of the shape: "))
+    length = float(input("Enter the length of side: "))
+    depth = int(input("Enter the depth of recursion: "))
+ 
+    if sides_number < 3:
+        print("There should be at least 3 sides.")
+        return
+    if length <= 0:
+        print("Must be a positive integer.")
+        return
+    if depth < 0:
+        print("Must be a positive integer.")
+        return
+
+    turtle.title("Question 2 - Group 21")
+    turtle.speed(0)            
+    turtle.hideturtle()
+    turtle.penup()
+    
+    turtle.goto(-length / 2, -length / 4)
+    turtle.pendown()
+    turtle.tracer(False)
+    draw_recursive_polygon(sides_number, length, depth)
+    turtle.update()
+    turtle.done()
+    
+if __name__ == "__main__":
+    main()
